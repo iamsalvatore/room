@@ -3,7 +3,7 @@
 Source of the project page for **ROOM: A Physics-Based Continuum Robot Simulator for
 Photorealistic Medical Datasets Generation** (ICRA 2026).
 
-- Website: https://iamsalvatore.io/room/
+- Website: https://salvatoreesposito.com/room/
 - Paper: https://arxiv.org/abs/2509.13177
 - Video: https://www.youtube.com/watch?v=N92expBqy0U
 

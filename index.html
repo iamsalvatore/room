@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- CSP: everything loads from this origin. frame-ancestors is absent on
+       purpose: browsers ignore it in a <meta> CSP, and GitHub Pages cannot set
+       response headers. -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; media-src 'self'; connect-src 'none'; form-action 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+  <meta http-equiv="Permissions-Policy"
+        content="accelerometer=(), autoplay=(self), camera=(), display-capture=(), encrypted-media=(), fullscreen=(self), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), picture-in-picture=(), publickey-credentials-get=(), screen-wake-lock=(), sync-xhr=(), usb=(), web-share=(), xr-spatial-tracking=()">
+  <meta name="referrer" content="no-referrer">
+
+  <title>ROOM — Photorealistic Bronchoscopy Simulation</title>
+  <meta name="description" content="ROOM: a physics-based continuum robot simulator that turns a chest CT scan into photorealistic bronchoscopy datasets. ICRA 2026.">
+  <link rel="canonical" href="https://iamsalvatore.io/room/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ROOM — Photorealistic Bronchoscopy Simulation">
+  <meta property="og:description" content="A physics-based continuum robot simulator for photorealistic medical dataset generation. ICRA 2026.">
+  <meta property="og:url" content="https://iamsalvatore.io/room/">
+  <meta property="og:image" content="https://iamsalvatore.io/room/assets/hero_poster.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="copy-bib.js"></script>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="#top">ROOM</a>
+  <div class="links">
+    <a href="#pipeline">Pipeline</a>
+    <a href="#features">Features</a>
+    <a href="#cite">Cite</a>
+    <a href="https://arxiv.org/abs/2509.13177" rel="noopener noreferrer">Paper</a>
+  </div>
+</nav>
+
+<main id="top">
+
+<!-- Hero: full-screen looping video background -->
+<section class="hero">
+  <video autoplay muted loop playsinline preload="auto" poster="assets/hero_poster.jpg"
+         disablepictureinpicture controlslist="nodownload nofullscreen noremoteplayback" aria-hidden="true">
+    <source src="assets/hero_video.mp4" type="video/mp4">
+  </video>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <h1>ROOM</h1>
+    <p class="sub">A Physics-Based Continuum Robot Simulator for Photorealistic Medical Datasets Generation</p>
+    <p class="venue">2026 IEEE International Conference on Robotics and Automation (ICRA)</p>
+    <div class="actions">
+      <a class="btn" href="https://arxiv.org/abs/2509.13177" rel="noopener noreferrer">Paper (arXiv)</a>
+      <a class="btn" href="https://www.youtube.com/watch?v=N92expBqy0U" rel="noopener noreferrer">Video</a>
+      <a class="btn" href="#cite">BibTeX</a>
+    </div>
+  </div>
+</section>
+
+<!-- Pipeline -->
+<section class="pipeline" id="pipeline">
+  <h2>From CT Scan to Bronchoscopy</h2>
+  <p class="desc">Six automated stages transform a patient chest CT into photorealistic endoscopy data.</p>
+
+  <div class="stage">
+    <div class="stage-vis">
+      <video autoplay muted loop playsinline preload="metadata" width="600" height="600" poster="assets/ct_sweep.jpg"
+             disablepictureinpicture controlslist="nodownload nofullscreen noremoteplayback" aria-label="CT scan volume sweep">
+        <source src="assets/ct_sweep.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="stage-txt">
+      <div class="lbl">Stage 1 &middot; Extract</div>
+      <h3>CT Scan</h3>
+      <p>High-resolution chest CT with sub-millimeter slices. DICOM series are automatically extracted, filtered, and converted to NIfTI volumes.</p>
+    </div>
+  </div>
+
+  <div class="stage rev">
+    <div class="stage-vis">
+      <video autoplay muted loop playsinline preload="metadata" width="600" height="600" poster="assets/seg_sweep.jpg"
+             disablepictureinpicture controlslist="nodownload nofullscreen noremoteplayback" aria-label="Airway segmentation sweep">
+        <source src="assets/seg_sweep.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="stage-txt">
+      <div class="lbl">Stage 2 &middot; Segment</div>
+      <h3>Airway Segmentation</h3>
+      <p>The segmentation pipeline isolates the bronchial tree from the CT volume. Quality scoring validates anatomical coverage, airway volume, and craniocaudal extent.</p>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="stage-vis">
+      <video autoplay muted loop playsinline preload="metadata" width="400" height="400" poster="assets/mesh_spin_slow.jpg"
+             disablepictureinpicture controlslist="nodownload nofullscreen noremoteplayback" aria-label="Rotating 3D airway mesh">
+        <source src="assets/mesh_spin_slow.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="stage-txt">
+      <div class="lbl">Stage 3 &middot; Reconstruct</div>
+      <h3>3D Mesh</h3>
+      <p>Marching cubes surface extraction, Taubin smoothing, and decimation. Normals flipped inward for endoscopic camera rendering.</p>
+    </div>
+  </div>
+
+  <div class="stage rev">
+    <div class="stage-vis">
+      <video autoplay muted loop playsinline preload="metadata" width="400" height="400" poster="assets/skeleton_spin_slow.jpg"
+             disablepictureinpicture controlslist="nodownload nofullscreen noremoteplayback" aria-label="Rotating airway centerline skeleton">
+        <source src="assets/skeleton_spin_slow.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="stage-txt">
+      <div class="lbl">Stage 4 &middot; Skeleton</div>
+      <h3>Medial Axis</h3>
+      <p>Centerline graph extraction maps branch points, endpoints, and traversal paths for camera trajectory generation.</p>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="stage-vis">
+      <video autoplay muted loop playsinline preload="metadata" width="280" height="280" poster="assets/bronchoscopy_nav.jpg"
+             disablepictureinpicture controlslist="nodownload nofullscreen noremoteplayback" aria-label="Rendered bronchoscopy navigation">
+        <source src="assets/bronchoscopy_nav.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="stage-txt">
+      <div class="lbl">Stage 5 &middot; Render</div>
+      <h3>Photorealistic Bronchoscopy</h3>
+      <p>Blender Cycles path tracing with dual-LED endoscope lighting, volumetric fog, wet tissue materials, and domain randomization.</p>
+    </div>
+  </div>
+
+  <div class="stage rev">
+    <div class="stage-vis">
+      <video autoplay muted loop playsinline preload="metadata" width="400" height="400" poster="assets/pybullet_navigation.jpg"
+             disablepictureinpicture controlslist="nodownload nofullscreen noremoteplayback" aria-label="Real-time PyBullet simulator">
+        <source src="assets/pybullet_navigation.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="stage-txt">
+      <div class="lbl">Stage 6 &middot; Simulate</div>
+      <h3>Real-Time Simulator</h3>
+      <p>PyBullet physics with automatic trachea detection, collision response, and camera poses that transfer directly to Blender.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Key components -->
+<section class="features" id="features">
+  <h2>Key Components</h2>
+  <div class="fg">
+    <div class="fc">
+      <h3>PyBullet Simulator</h3>
+      <p>Continuum robot simulation with collision physics, PS5 controller, automatic trachea detection via ray-cast diameter, and MCP integration.</p>
+    </div>
+    <div class="fc">
+      <h3>Blender Rendering</h3>
+      <p>Cycles path tracing with dual-LED lighting, volumetric fog, wet tissue materials, and domain randomization. Multi-GPU parallel rendering.</p>
+    </div>
+    <div class="fc">
+      <h3>CT Pipeline</h3>
+      <p>End-to-end automation from DICOM through segmentation, meshing, skeleton extraction, and scene creation. Quality scoring at each stage.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Citation -->
+<section class="cite" id="cite">
+  <h2>Citation</h2>
+  <div class="bib">
+    <button id="copy-bib-btn" type="button">Copy</button>
+    <pre id="bib">@inproceedings{esposito2026room,
+  title={{ROOM}: A Physics-Based Continuum Robot Simulator
+         for Photorealistic Medical Datasets Generation},
+  author={Esposito, Salvatore and Mattamala, Mat{\'\i}as
+          and Rebain, Daniel and Zhang, Francis Xiatian
+          and Dhaliwal, Kevin and Khadem, Mohsen
+          and Ramamoorthy, Subramanian},
+  booktitle={2026 IEEE International Conference on
+             Robotics and Automation (ICRA)},
+  year={2026}
+}</pre>
+  </div>
+</section>
+
+<section class="team">
+  <p>Salvatore Esposito &middot; Matias Mattamala &middot; Daniel Rebain &middot; Francis Xiatian Zhang &middot; Kevin Dhaliwal &middot; Mohsen Khadem &middot; Subramanian Ramamoorthy</p>
+  <p class="sm">University of Edinburgh &middot; University of British Columbia &middot; ICRA 2026</p>
+</section>
+
+</main>
+
+<footer>
+  ROOM &middot; ICRA 2026 &middot;
+  <a href="https://arxiv.org/abs/2509.13177" rel="noopener noreferrer">arXiv</a> &middot;
+  <a href="https://www.youtube.com/watch?v=N92expBqy0U" rel="noopener noreferrer">Video</a> &middot;
+  <a href="https://iamsalvatore.io/">iamsalvatore.io</a>
+</footer>
+
+</body>
+</html>
